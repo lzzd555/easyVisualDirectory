@@ -1,4 +1,4 @@
-# AutoWebExcel - 可视化文件目录系统
+# easyVisualDirectory - 可视化文件目录系统
 
 ## 项目概述
 一个基于Python + React的可视化文件目录管理系统，支持拖拽上传文件、目录树浏览等核心功能。
