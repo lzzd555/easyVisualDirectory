@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x start.sh stop.sh)",
+      "Bash(python3 -m venv venv && source venv/bin/activate && pip install -q -r requirements.txt)",
+      "Bash(git add .)"
+    ]
+  }
+}
