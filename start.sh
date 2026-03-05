@@ -27,7 +27,7 @@ fi
 echo "📦 安装后端依赖..."
 cd backend
 source venv/bin/activate
-pip install -q -r requirements.txt
+python3 -m pip install -q -r requirements.txt
 cd ..
 
 # 检查前端依赖
@@ -48,7 +48,7 @@ echo ""
 cd backend
 source venv/bin/activate
 echo "📡 启动后端服务 (http://localhost:8000)"
-python main.py > ../backend.log 2>&1 &
+python3 main.py > ../backend.log 2>&1 &
 BACKEND_PID=$!
 cd ..
 

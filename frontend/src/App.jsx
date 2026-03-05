@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import FileTree from './components/FileTree'
 import FileUploader from './components/FileUploader'
+import FileContentViewer from './components/FileContentViewer'
 import { getFiles } from './services/api'
 
 function App() {
@@ -45,8 +46,10 @@ function App() {
       </header>
 
       <div className="app-content">
+        {/* 左侧：文件管理模块 */}
         <aside className="app-sidebar">
           <div className="sidebar-header">
+            <h2 className="sidebar-title">文件管理</h2>
             <button onClick={handleRefresh}>刷新</button>
           </div>
           {loading && <div>加载中...</div>}
@@ -59,13 +62,17 @@ function App() {
               onRefresh={loadFiles}
             />
           )}
+          <div className="sidebar-footer">
+            <FileUploader
+              currentPath={selectedPath}
+              onUploadSuccess={handleUploadSuccess}
+            />
+          </div>
         </aside>
 
+        {/* 右侧：文件内容显示模块 */}
         <main className="app-main">
-          <FileUploader
-            currentPath={selectedPath}
-            onUploadSuccess={handleUploadSuccess}
-          />
+          <FileContentViewer selectedPath={selectedPath} />
         </main>
       </div>
     </div>

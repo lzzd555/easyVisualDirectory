@@ -170,6 +170,46 @@ class FileService:
 
         return True
 
+    def get_file_content(self, relative_path: str) -> dict:
+        """获取文件内容"""
+        full_path = self._get_full_path(relative_path)
+
+        if not os.path.exists(full_path):
+            raise FileNotFoundError(f"文件不存在: {relative_path}")
+
+        if os.path.isdir(full_path):
+            raise ValueError(f"不能读取文件夹内容: {relative_path}")
+
+        # 获取文件信息
+        stat = os.stat(full_path)
+        size = stat.st_size
+        modified_time = datetime.fromtimestamp(stat.st_mtime).isoformat()
+
+        # 判断文件类型
+        file_name = os.path.basename(full_path)
+        file_ext = os.path.splitext(file_name)[1].lower()
+
+        # 尝试读取文件内容
+        try:
+            with open(full_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            is_binary = False
+        except (UnicodeDecodeError, ValueError):
+            # 如果无法以文本方式读取，则是二进制文件
+            with open(full_path, 'rb') as f:
+                content = f.read()
+            is_binary = True
+
+        return {
+            'name': file_name,
+            'path': relative_path,
+            'size': size,
+            'modified_time': modified_time,
+            'is_binary': is_binary,
+            'content': content if not is_binary else None,
+            'binary_size': len(content) if is_binary else None
+        }
+
     def _is_safe_name(self, name: str) -> bool:
         """验证文件名是否安全"""
         if not name or name in [".", ".."]:

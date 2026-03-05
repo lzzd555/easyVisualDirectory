@@ -22,3 +22,6 @@ ENV/
 
 # Environment
 .env
+
+# Process IDs
+*.pid

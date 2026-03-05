@@ -3,7 +3,11 @@
     "allow": [
       "Bash(chmod +x start.sh stop.sh)",
       "Bash(python3 -m venv venv && source venv/bin/activate && pip install -q -r requirements.txt)",
-      "Bash(git add .)"
+      "Bash(git add .)",
+      "Bash(gh auth status)",
+      "Bash(gh auth login)",
+      "Bash(git pull origin main)",
+      "Bash(git add -A)"
     ]
   }
 }

@@ -52,3 +52,8 @@ export const moveItem = async (sourcePath, targetPath) => {
     target_path: targetPath,
   })
 }
+
+// 获取文件内容
+export const getFileContent = async (path) => {
+  return api.get('/files/content', { params: { path } })
+}

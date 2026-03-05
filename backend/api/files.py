@@ -95,3 +95,17 @@ async def delete_file_or_folder(path: str):
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"删除失败: {str(e)}")
+
+
+@router.get("/content")
+async def get_file_content(path: str = ""):
+    """获取文件内容"""
+    try:
+        content = file_service.get_file_content(path)
+        return content
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"获取文件内容失败: {str(e)}")
