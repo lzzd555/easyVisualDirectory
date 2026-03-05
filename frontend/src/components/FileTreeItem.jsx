@@ -243,13 +243,15 @@ const FileTreeItem = ({ item, selectedPath, onSelect, onRefresh, level }) => {
           </span>
         )}
         <span className="file-actions">
-          <button
-            className="icon-btn delete-btn"
-            onClick={handleDelete}
-            title="删除"
-          >
-            🗑️
-          </button>
+          {!item.protected && (
+            <button
+              className="icon-btn delete-btn"
+              onClick={handleDelete}
+              title="删除"
+            >
+              🗑️
+            </button>
+          )}
         </span>
       </div>
 

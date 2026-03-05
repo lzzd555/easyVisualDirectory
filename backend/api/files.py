@@ -72,12 +72,15 @@ async def move_file_or_folder(move: MoveRequest):
             "success": True,
             "message": "移动成功"
         }
+    except ValueError as e:
+        # 检查是否是受保护路径的错误
+        if "受保护的项目不能被移动" in str(e):
+            raise HTTPException(status_code=403, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except FileExistsError as e:
         raise HTTPException(status_code=409, detail=str(e))
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"移动失败: {str(e)}")
 
@@ -91,6 +94,8 @@ async def delete_file_or_folder(path: str):
             "success": True,
             "message": f"删除成功"
         }
+    except ValueError as e:
+        raise HTTPException(status_code=403, detail=str(e))
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:

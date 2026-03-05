@@ -11,6 +11,7 @@ class FileNode(BaseModel):
     is_folder: bool
     size: Optional[int] = None
     modified_time: Optional[str] = None
+    protected: bool = False
     children: Optional[List['FileNode']] = None
 
 

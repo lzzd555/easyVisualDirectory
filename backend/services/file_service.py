@@ -14,11 +14,22 @@ class FileService:
             base_path = os.getenv('UPLOAD_PATH', './uploads')
         self.base_path = os.path.abspath(base_path)
         self._ensure_base_path()
+        # 读取受保护路径配置
+        self._load_protected_paths()
 
     def _ensure_base_path(self):
         """确保基础目录存在"""
         if not os.path.exists(self.base_path):
             os.makedirs(self.base_path, exist_ok=True)
+
+    def _load_protected_paths(self):
+        """从环境变量加载受保护的路径列表"""
+        protected_paths_env = os.getenv('PROTECTED_PATHS', '')
+        if protected_paths_env:
+            # 按逗号分割并去除首尾空格
+            self.protected_paths = [path.strip() for path in protected_paths_env.split(',') if path.strip()]
+        else:
+            self.protected_paths = []
 
     def _get_full_path(self, relative_path: str = "") -> str:
         """获取完整路径"""
@@ -59,6 +70,7 @@ class FileService:
             is_folder=is_folder,
             size=size,
             modified_time=modified_time,
+            protected=self._is_protected(relative_path or ""),
             children=None
         )
 
@@ -115,6 +127,10 @@ class FileService:
 
     def delete_path(self, relative_path: str) -> bool:
         """删除文件或文件夹"""
+        # 检查路径是否受保护
+        if self._is_protected(relative_path):
+            raise ValueError(f"受保护的项目不能被删除: {relative_path}")
+
         full_path = self._get_full_path(relative_path)
 
         if not os.path.exists(full_path):
@@ -129,6 +145,10 @@ class FileService:
 
     def move_item(self, source_path: str, target_path: str) -> bool:
         """移动文件或文件夹到目标位置"""
+        # 检查源路径是否受保护
+        if self._is_protected(source_path):
+            raise ValueError(f"受保护的项目不能被移动: {source_path}")
+
         source_full_path = self._get_full_path(source_path)
         target_full_path = self._get_full_path(target_path)
 
@@ -217,3 +237,10 @@ class FileService:
         # 禁止的字符
         forbidden = ['<', '>', ':', '"', '|', '?', '*', '\0']
         return not any(char in name for char in forbidden)
+
+    def _is_protected(self, relative_path: str) -> bool:
+        """检查路径是否受保护"""
+        # 规范化路径（去除首尾空格，统一使用正斜杠）
+        normalized_path = relative_path.strip().replace("\\", "/").lstrip("/")
+        # 精确匹配受保护路径列表
+        return normalized_path in self.protected_paths
